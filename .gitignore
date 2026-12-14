@@ -1,0 +1,7 @@
+# compiled programs
+hello
+
+# model checkpoints
+*.pt
+*.pth
+*.safetensors

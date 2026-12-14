@@ -48,10 +48,60 @@ git config --global --list        # check it
 - Use the same email as my GitHub account so commits link to my profile.
 - Before this lesson, my machine had no `~/.gitconfig` (identity not set).
 
+### The daily workflow (practised in ~/ai-studies)
+```bash
+cd ~/ai-studies
+git init                         # turn the folder into a repo (creates hidden .git folder)
+git status                       # what does git see? (run this the most)
+git add file1 file2              # put chosen files in the staging area
+git commit -m "message"          # seal the box = take the snapshot
+git log --oneline                # short history: short ID + message
+```
+- After `git init`, my files showed as **Untracked files**: git sees them but isn't saving them.
+- After `git add`: files appear under **Changes to be committed** (`new file:`). Word for this: **staged**. They are in the box but NOT saved in history yet.
+- After `git commit`: staged files are saved. `git status` no longer lists them. `git log --oneline` shows e.g. `a1b2c3d Add study notes and Rust hello world`. The short ID names that snapshot.
+- I didn't `git add` the compiled `hello` file (4.5 MB binary). Build output can be rebuilt from `hello.rs`, so it doesn't belong in history. A `.gitignore` can exclude files like this automatically (coming up).
+- "Tracked" = git already knows the file. "Staged" = in the box for the next commit. "Committed" = saved in history.
+
+### Branching (practised with an experiment branch)
+```bash
+git checkout -b experiment/rust-notes   # create a branch and switch to it
+# ...edit, git add, git commit...
+git checkout main                       # switch back
+git merge experiment/rust-notes         # bring the branch's changes into main
+git branch                              # list branches (* = current)
+```
+- Each branch is its own line of history. A commit made on a branch exists ONLY on that branch.
+- Switching branches rewinds/forwards my files to match that branch. So after `git checkout main`, the experiment's change is **not** in the file; switching back to the experiment brings it **back**.
+- Analogy: two desks with a copy of my notes. Scribbling on desk 2 leaves desk 1 (main) untouched. **Merge** = carrying the scribbles over to desk 1.
+- If `main` has no new commits of its own, the merge is a **fast-forward**: main just moves forward to catch up.
+
+### Renaming a branch (master to main)
+```bash
+git branch -m master main                          # -m = move (rename)
+git config --global init.defaultBranch main        # make new repos start on main
+```
+- My repo started on `master` (git's old default). I renamed it to `main`.
+
+### .gitignore
+- A file named `.gitignore` lists what git should ignore automatically (build output, huge files).
+- `*` is a wildcard: `*.pt` matches `model.pt` but NOT `model.txt`.
+```
+# compiled programs
+hello
+
+# model checkpoints (can be gigabytes)
+*.pt
+*.pth
+*.safetensors
+```
+
 ### Still to do in this lesson
 - [x] Set identity and check with `git config --global --list` (done: user.name and user.email set and verified)
-- [ ] Daily workflow: `git status`, `git add`, `git commit -m "..."`, `git push`
-- [ ] Branching: `git checkout -b`, `git merge`
+- [x] Daily workflow: `git status`, `git add`, `git commit -m "..."` (done in ~/ai-studies; `git push` comes later when I have a GitHub remote)
+- [ ] `git push` (needs a GitHub remote)
+- [x] Branching: `git checkout -b`, `git merge`
+- [x] Renamed master to main
 - [ ] `.gitignore` for model checkpoints
 - [ ] `git log --oneline`
 - [ ] Lesson quiz
