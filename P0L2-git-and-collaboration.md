@@ -96,6 +96,18 @@ hello
 *.safetensors
 ```
 
+### Remotes and GitHub (pushing ai-studies)
+1. On github.com: **+** then **New repository**, name `ai-studies`. Leave README, .gitignore and license **unticked** (repo must start empty). Public = visible to all; Private = only me. Commits carry my email, so Private is safer if I don't want it exposed.
+2. In `~/ai-studies`:
+```bash
+git remote add origin https://github.com/YOUR-USERNAME/ai-studies.git   # name the GitHub copy "origin"
+git remote -v                                                          # check it
+git push -u origin main                                                # upload main; -u remembers the link
+```
+- After that, plain `git push` works.
+- GitHub doesn't accept my account password for HTTPS pushes. Use a **personal access token** (GitHub, Settings, Developer settings, Personal access tokens). Treat it like a password and never paste it in chat or commit it.
+- `git push -u origin main` uploads **only `main`**. Other local branches (like `experiment/rust-notes`) are NOT uploaded unless I push them by name: `git push origin experiment/rust-notes`.
+
 ### Still to do in this lesson
 - [x] Set identity and check with `git config --global --list` (done: user.name and user.email set and verified)
 - [x] Daily workflow: `git status`, `git add`, `git commit -m "..."` (done in ~/ai-studies; `git push` comes later when I have a GitHub remote)
