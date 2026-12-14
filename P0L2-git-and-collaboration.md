@@ -128,3 +128,9 @@ git push -u origin main                                                # upload 
 - On `main` (linked with `-u`): `git push` works.
 - On `experiment/rust-notes` (pushed without `-u`): `git push` errors with "no upstream branch". Fix: `git push -u origin experiment/rust-notes` the first time.
 - `git branch -vv` shows my branches and what each tracks.
+
+### `git add .` vs `git add -A`
+- Both stage new, modified and deleted files. Difference is **scope**: `git add .` = current folder and below; `git add -A` = the whole repo from anywhere.
+- Run from the top of the repo (`~/ai-studies`), they do the same thing.
+- (Before git 2.0, `git add .` missed deleted files. No longer true.)
+- Both stage EVERYTHING, including secrets (`.env`, API keys) or huge files. Use `.gitignore` and run `git status` before committing to see what's in the box.
