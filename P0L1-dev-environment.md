@@ -94,3 +94,4 @@ fn main() {
 - Install order is bottom-up: system foundation, then package managers, then language runtimes, then AI libraries.
 - `uv` = ultra-fast Python package installer/resolver (written in Rust, replaces pip, 10-100x faster).
 - Check PyTorch GPU access: `import torch; print(torch.cuda.is_available())`. On Apple Silicon use `torch.backends.mps.is_available()`. On my machine it should be `False` (no NVIDIA GPU, CPU only).
+Rust is compiled.
