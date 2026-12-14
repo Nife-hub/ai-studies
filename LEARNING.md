@@ -41,5 +41,6 @@ Total (Do): ~1094.5 hours
 | Date | Lesson | Quiz | Note |
 |------|--------|------|------|
 | 2026-12-14 | 00-setup-and-tooling/01-dev-environment | 3/3 | Slipped on a dot-product sum (11 vs 14) but caught it; got compiled vs interpreted (Rust recompile) right. Wants simple, beginner-level explanations and class-style notes. |
+| 2026-12-14 | 00-setup-and-tooling/02-git-and-collaboration | 3/3 | Did git init, commit, branch, merge, .gitignore and pushed ai-studies to GitHub (Nife-hub/ai-studies). Weak on predicting what branch switching does to files (said "I don't know"); fine once shown. Prefers doing steps hands-on. |
 
 ## Review queue

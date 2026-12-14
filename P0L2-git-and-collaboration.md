@@ -111,9 +111,20 @@ git push -u origin main                                                # upload 
 ### Still to do in this lesson
 - [x] Set identity and check with `git config --global --list` (done: user.name and user.email set and verified)
 - [x] Daily workflow: `git status`, `git add`, `git commit -m "..."` (done in ~/ai-studies; `git push` comes later when I have a GitHub remote)
-- [ ] `git push` (needs a GitHub remote)
+- [x] `git push` (done: https://github.com/Nife-hub/ai-studies, branch main tracks origin/main)
 - [x] Branching: `git checkout -b`, `git merge`
 - [x] Renamed master to main
-- [ ] `.gitignore` for model checkpoints
-- [ ] `git log --oneline`
-- [ ] Lesson quiz
+- [x] `.gitignore` for model checkpoints (created, `hello` and checkpoints ignored)
+- [x] `git log --oneline`
+- [x] Lesson quiz: **3/3**
+
+### Quiz recap
+- Daily workflow order: `git add`, then `git commit`, then `git push`.
+- `git checkout -b <name>` creates a new branch AND switches to it.
+- Put `.pt`, `.pth`, `.safetensors` in `.gitignore`: model checkpoints are gigabytes, git isn't built for big binaries, and they can be re-generated. (Git CAN track binaries; they're just too large.)
+
+### Plain `git push`: which branch?
+- It pushes **the branch I'm currently on**, to its upstream. The `-u` link is **per branch**.
+- On `main` (linked with `-u`): `git push` works.
+- On `experiment/rust-notes` (pushed without `-u`): `git push` errors with "no upstream branch". Fix: `git push -u origin experiment/rust-notes` the first time.
+- `git branch -vv` shows my branches and what each tracks.
