@@ -11,6 +11,12 @@ Learning AI engineering to ship an AI product, change career, understand the AI 
 - Entry point: Phase 0 — Setup & Tooling (self-selected; learner chose to start from the beginning)
 - Pace: ~10 h/week
 
+## Study Preferences
+- Create the class-style notes file (`P<phase>L<lesson>-<slug>.md`) as soon as a lesson starts and update it continuously after each section, so nothing is lost if the chat is cleared.
+- Never include example answer letters like `(e.g., D, B)` in warm-up or quiz prompts.
+- Keep explanations simple, beginner-level, step-by-step, with runnable code and print lines.
+- After every lesson, offer to commit and push updated files to GitHub, but always ask for confirmation before pushing.
+
 ## Path
 | Phase | Name | Status | Est. hours |
 |-------|------|--------|------------|
@@ -42,5 +48,8 @@ Total (Do): ~1094.5 hours
 |------|--------|------|------|
 | 2026-12-14 | 00-setup-and-tooling/01-dev-environment | 3/3 | Slipped on a dot-product sum (11 vs 14) but caught it; got compiled vs interpreted (Rust recompile) right. Wants simple, beginner-level explanations and class-style notes. |
 | 2026-12-14 | 00-setup-and-tooling/02-git-and-collaboration | 3/3 | Did git init, commit, branch, merge, .gitignore and pushed ai-studies to GitHub (Nife-hub/ai-studies). Weak on predicting what branch switching does to files (said "I don't know"); fine once shown. Prefers doing steps hands-on. |
+| 2026-12-15 | 00-setup-and-tooling/03-gpu-setup-and-cloud | 3/3 | Ran the benchmark on Colab (CPU 1.992s, GPU 0.088s, 23x). Asked good questions on how time.time() subtraction works and why synchronize() is called twice; thought synchronize was about data loading (it's about waiting for async GPU work). Needs runnable code with print lines, step-by-step beginner explanations. |
+| 2026-12-18 | 00-setup-and-tooling/04-apis-and-keys | 3/3 | Identified that the SDK automates the endpoint URL and JSON serialization (also covered automatic env-var key lookup, headers, and response parsing). Scored 3/3 on post-quiz (.env/.gitignore, x-api-key header, HTTP 429 rate limits). |
+| 2026-12-18 | 00-setup-and-tooling/05-jupyter-notebooks | 3/3 | Nailed kernel state persistence when a cell is edited without re-running; initially unsure on `%timeit` vs `%%time` for slow training runs and framed notebook vs script as simple vs large before refining to exploratory vs automated/production. Scored 3/3 on post-quiz. |
 
 ## Review queue
