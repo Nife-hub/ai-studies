@@ -12,7 +12,7 @@ Learning AI engineering to ship an AI product, change career, understand the AI 
 - Pace: ~10 h/week
 
 ## Study Preferences
-- Create the class-style notes file (`P<phase>L<lesson>-<slug>.md`) as soon as a lesson starts and update it continuously after each section, so nothing is lost if the chat is cleared.
+- Create the class-style notes file (`P<phase>L<lesson>-<slug>.md`) as soon as a lesson starts and update it continuously after each section silently (no need to announce each update), so nothing is lost if the chat is cleared.
 - Never include example answer letters like `(e.g., D, B)` in warm-up or quiz prompts.
 - Keep explanations simple, beginner-level, step-by-step, with runnable code and print lines.
 - After every lesson, offer to commit and push updated files to GitHub, but always ask for confirmation before pushing.
@@ -52,6 +52,8 @@ Total (Do): ~1094.5 hours
 | 2026-12-18 | 00-setup-and-tooling/04-apis-and-keys | 3/3 | Identified that the SDK automates the endpoint URL and JSON serialization (also covered automatic env-var key lookup, headers, and response parsing). Scored 3/3 on post-quiz (.env/.gitignore, x-api-key header, HTTP 429 rate limits). |
 | 2026-12-18 | 00-setup-and-tooling/05-jupyter-notebooks | 3/3 | Nailed kernel state persistence when a cell is edited without re-running; initially unsure on `%timeit` vs `%%time` for slow training runs and framed notebook vs script as simple vs large before refining to exploratory vs automated/production. Scored 3/3 on post-quiz. |
 | 2026-12-18 | 00-setup-and-tooling/06-python-environments | 2/3 | Understood unactivated `.venv` fallback to system Python; needed walkthrough on why `pyproject.toml`/`uv.lock` go in Git (not `.gitignore`), why `pip` breaks `conda`'s solver, and plain-English definitions of PyTorch/CUDA. Missed Q3 on `'CUDA not available'` (picked GPU too old instead of CUDA build/driver mismatch). |
+| 2026-12-19 | 00-setup-and-tooling/07-docker-for-ai | 2/3 | Resumed from Dockerfile Part 2; nailed layer caching, volume persistence, and Docker Compose benefits. Missed Q2 on NVIDIA Container Toolkit (picked installing CUDA drivers inside the container instead of exposing host GPUs via `--gpus` while sharing the host driver). |
 
 ## Review queue
 - `00-setup-and-tooling/06-python-environments` — Diagnosing `'CUDA not available'` (PyTorch CUDA build vs. GPU driver version mismatch)
+- `00-setup-and-tooling/07-docker-for-ai` — NVIDIA Container Toolkit (exposes host GPUs via `--gpus` and shares the host GPU driver; does not install drivers inside the container)
